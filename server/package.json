@@ -1,12 +1,11 @@
 {
-  "name": "fenmo",
+  "name": "fenmo-server",
   "version": "1.0.0",
   "description": "Expense tracker backend API",
   "main": "src/server.js",
   "scripts": {
     "dev": "nodemon src/server.js",
-    "start": "node src/server.js",
-    "test": "node --test"
+    "start": "node src/server.js"
   },
   "keywords": [],
   "author": "",
