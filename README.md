@@ -1,69 +1,26 @@
-# Expense Tracker Backend
+# Expense Tracker Monorepo
 
-A minimal production-style backend for a personal expense tracker.
+This repository is split into two separate apps:
 
-## Tech Stack
+- `server/` for backend logic and APIs
+- `client/` for frontend UI and API integration
 
-- Node.js + Express
-- File-based JSON persistence (`data/expenses.json`)
-- Zod for input validation
-
-## Why JSON file persistence?
-
-For this exercise, JSON file storage is a practical middle-ground:
-
-- Persistent across server restarts (unlike pure in-memory).
-- Very easy to run locally with zero DB setup.
-- Keeps the architecture simple while still handling real-world behavior like refresh/retry flows.
-
-For larger scale or concurrent multi-user usage, this can be replaced with PostgreSQL or another database.
-
-## Data Model
-
-Each expense has:
-
-- `id`
-- `amount` (number with 2-decimal precision expected)
-- `category`
-- `description`
-- `date`
-- `created_at`
-
-## API
-
-### Health
-
-- `GET /health`
-
-### Create expense
-
-- `POST /api/expenses`
-- Body:
-
-```json
-{
-  "amount": 120.5,
-  "category": "Food",
-  "description": "Lunch",
-  "date": "2026-04-24"
-}
-```
-
-### List expenses (filter + sort + total)
-
-- `GET /api/expenses`
-- Optional query:
-  - `category=Food`
-- Response includes:
-  - `items` sorted by date descending (newest first)
-  - `total` for current filtered list
-  - `count`
-
-## Run
+## Run Backend
 
 ```bash
+cd server
 npm install
 npm run dev
 ```
 
-Default port: `4000` (override via `.env` with `PORT=xxxx`).
+Backend runs on `http://localhost:4000`.
+
+## Run Frontend
+
+```bash
+cd client
+npm install
+npm start
+```
+
+Frontend runs on `http://localhost:5173` and calls backend at `http://localhost:4000`.
