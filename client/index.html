@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fenmo - Expense Tracker</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Expense Tracker</h1>
+        <p>Track your personal spending with reliable save + review flows.</p>
+      </header>
+
+      <section class="card">
+        <h2>Add Expense</h2>
+        <form id="expense-form">
+          <div class="grid">
+            <label>
+              Amount (INR)
+              <input id="amount" name="amount" type="number" step="0.01" min="0.01" required />
+            </label>
+            <label>
+              Category
+              <input id="category" name="category" type="text" maxlength="50" required />
+            </label>
+            <label class="full-width">
+              Description
+              <input id="description" name="description" type="text" maxlength="300" required />
+            </label>
+            <label>
+              Date
+              <input id="date" name="date" type="date" required />
+            </label>
+          </div>
+          <div class="actions">
+            <button id="submit-btn" type="submit">Save Expense</button>
+          </div>
+          <p id="form-feedback" class="feedback"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <h2>Expenses</h2>
+          <div class="filters">
+            <label>
+              Filter Category
+              <select id="category-filter">
+                <option value="">All</option>
+              </select>
+            </label>
+            <button id="refresh-btn" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <p id="list-feedback" class="feedback"></p>
+        <p class="total" id="total-label">Total: Rs 0.00</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date (Newest First)</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="expenses-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
