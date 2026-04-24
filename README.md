@@ -38,9 +38,9 @@ Frontend runs on `http://localhost:5173` and calls backend at `http://localhost:
 - Kept the UI intentionally simple (plain HTML/CSS/JS) and focused on correctness over visual complexity.
 - Implemented only the required expense flows (create/list/filter/sort/total) before adding optional enhancements.
 
-## Intentionally Not Done (Yet)
+## How I handled edge cases
 
-- Authentication/authorization and multi-user support.
-- Edit/delete expense actions and pagination for very large datasets.
-- Advanced reporting/charts and export features.
-- Full CI pipeline and broader test suite (only core manual verification done so far).
+- Duplicate submits are guarded in the client by disabling submit while a request is in-flight.
+- Invalid money input is rejected server-side (negative/zero/non-finite values are not accepted).
+- Expense listing is always sorted newest-first on the backend to avoid client-side ordering drift.
+- Totals are computed from the currently returned list so filter + total always stay consistent.
