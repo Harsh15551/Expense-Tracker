@@ -1,4 +1,6 @@
 node_modules/
+client/node_modules/
+server/node_modules/
 .env
 .env.local
 .env.*.local
@@ -16,3 +18,5 @@ Thumbs.db
 .vscode/
 data/*.json
 !data/.gitkeep
+server/data/*.json
+!server/data/.gitkeep
